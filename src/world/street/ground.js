@@ -1,0 +1,91 @@
+// Road surfaces, kerbs, sidewalks and alleys.
+import { gridSurface } from './geom.js';
+import { KERB_W, BAND } from './layout.js';
+
+export function buildGround(G, B, L) {
+  const level = G.level, H = level.curbH;
+  const road = B.get('asphalt_wet'), curb = B.get('curb'), sw = B.get('sidewalk_concrete'), alleyB = B.get('alley_concrete');
+
+  // ---- roads: north-south strips whole, east-west streets in the pieces between them --------
+  const zs = level.streets.filter((s) => s.axis === 'z').sort((a, b) => a.c - b.c);
+  const xs = level.streets.filter((s) => s.axis === 'x').sort((a, b) => a.c - b.c);
+  for (const s of zs) {
+    const cuts = [s.from]; for (const x of xs) cuts.push(x.c - x.half, x.c + x.half); cuts.push(s.to);
+    for (let i = 0; i < cuts.length - 1; i++) road.rectY(s.c - s.half, cuts[i], s.c + s.half, cuts[i + 1], 0);
+  }
+  for (const s of xs) {
+    let a = s.from;
+    for (const z of zs) { road.rectY(a, s.c - s.half, z.c - z.half, s.c + s.half, 0); a = z.c + z.half; }
+    road.rectY(a, s.c - s.half, s.to, s.c + s.half, 0);
+  }
+
+  // ---- kerbs and sidewalks, one chain per block ----------------------------------------------
+  const mouths = level.alleys.map((a) => ({ c: a.c, half: a.half, block: a.block }));
+  for (const blk of L.blocks) {
+    const st = blk.chain.stations; let prev = null;
+    for (const a of st) {
+      const h = a.h, r = Math.min(0.024, h * 0.45);
+      const hb = h + (H - h) * (KERB_W / BAND);
+      const cur = {
+        k0: curb.v(a.x, -0.08, a.z, a.nx, 0, a.nz),
+        k1: curb.v(a.x, h - r, a.z, a.nx, 0, a.nz),
+        k2: curb.v(a.x - a.nx * r * 0.3, h - r * 0.3, a.z - a.nz * r * 0.3, a.nx * 0.7, 0.71, a.nz * 0.7),
+        k3: curb.v(a.x - a.nx * r, h, a.z - a.nz * r, 0, 1, 0),
+        k4: curb.v(a.x - a.nx * KERB_W, hb, a.z - a.nz * KERB_W, 0, 1, 0),
+        s4: sw.v(a.x - a.nx * KERB_W, hb, a.z - a.nz * KERB_W, 0, 1, 0),
+        s5: sw.v(a.x - a.nx * BAND, H, a.z - a.nz * BAND, 0, 1, 0),
+        s6: sw.v(a.ax, H, a.az, 0, 1, 0),
+        s7: sw.v(a.ex, H, a.ez, 0, 1, 0),
+        a,
+      };
+      if (prev) {
+        curb.quad(prev.k0, cur.k0, cur.k1, prev.k1); curb.quad(prev.k1, cur.k1, cur.k2, prev.k2);
+        curb.quad(prev.k2, cur.k2, cur.k3, prev.k3); curb.quad(prev.k3, cur.k3, cur.k4, prev.k4);
+        sw.quad(prev.s4, cur.s4, cur.s5, prev.s5); sw.quad(prev.s5, cur.s5, cur.s6, prev.s6);
+        // strip under the building line, except across alley mouths
+        const mx = (prev.a.ax + a.ax) / 2;
+        const inMouth = blk.b.core && a.e.type === 'line' && (a.e.k === 0 || a.e.k === 2) && mouths.some((m) => m.block === blk.b.id && Math.abs(mx - m.c) < m.half);
+        if (!inMouth) sw.quad(prev.s6, cur.s6, cur.s7, prev.s7);
+      }
+      prev = cur;
+    }
+    // road-level fillet between each rounded kerb and the square corner of the two kerb lines
+    for (const e of blk.chain.elems) if (e.type === 'arc') {
+      const qx = e.q[0] + (e.o[0] + e.d[0]) * 0.05, qz = e.q[1] + (e.o[1] + e.d[1]) * 0.05;
+      const q = road.v(qx, 0, qz, 0, 1, 0);
+      let pv = -1;
+      for (const a of st) if (a.s >= e.s0 - 1e-5 && a.s <= e.s0 + e.len + 1e-5) {
+        const v = road.v(a.x, 0, a.z, 0, 1, 0);
+        if (pv >= 0) road.tri(q, pv, v);
+        pv = v;
+      }
+    }
+  }
+
+  // ---- paved block interiors: where a level leaves part of a block open (a plaza), the ground there is
+  // stone paving at sidewalk height. Buildings stand on top of it.
+  for (const b of level.blocks) if (b.paved) B.get('@plaza').rectY(b.minX + 0.6, b.minZ + 0.6, b.maxX - 0.6, b.maxZ - 0.6, H);
+
+  // ---- alleys: dished toward a central drain line, ramping up to the sidewalk at each mouth ---
+  for (const a of level.alleys) {
+    const cols = DISH_X.map((c) => c * a.half / 2.5);
+    const rows = [a.from, a.from + RAMP * 0.25, a.from + RAMP * 0.5, a.from + RAMP * 0.75, a.from + RAMP];
+    const n = Math.round((a.to - a.from - 2 * RAMP) / 4);
+    for (let i = 1; i < n; i++) rows.push(a.from + RAMP + (a.to - a.from - 2 * RAMP) * i / n);
+    rows.push(a.to - RAMP, a.to - RAMP * 0.75, a.to - RAMP * 0.5, a.to - RAMP * 0.25, a.to);
+    gridSurface(alleyB, rows.map((z) => cols.map((c) => [a.c + c, alleyY(level, a, a.c + c, z), z])));
+  }
+}
+
+// Alley surface profile: a shallow dish toward the central drain line, lifting to sidewalk
+// height over the last RAMP metres at each mouth.
+const RAMP = 1.7;
+const DISH_X = [-2.5, -1.2, -0.28, 0, 0.28, 1.2, 2.5], DISH_Y = [0, -0.012, -0.034, -0.05, -0.034, -0.012, 0];
+export function alleyY(level, a, x, z) {
+  const o = Math.min(2.5, Math.max(-2.5, (x - a.c) * 2.5 / a.half));
+  let d = 0;
+  for (let i = 0; i < DISH_X.length - 1; i++) if (o >= DISH_X[i] && o <= DISH_X[i + 1]) { d = DISH_Y[i] + (DISH_Y[i + 1] - DISH_Y[i]) * (o - DISH_X[i]) / (DISH_X[i + 1] - DISH_X[i]); break; }
+  const e = Math.min(z - a.from, a.to - z);
+  const up = e >= RAMP ? 0 : Math.max(0, 1 - e / RAMP);
+  return level.curbH * (up * up * (3 - 2 * up)) + d * (1 - up);
+}

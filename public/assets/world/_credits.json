@@ -1,0 +1,11 @@
+[
+ {
+  "source": "Poly Haven",
+  "id": "kloofendal_overcast_puresky",
+  "url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/world/kloofendal_overcast_puresky/kloofendal_overcast_puresky_2k.hdr"
+  ]
+ }
+]

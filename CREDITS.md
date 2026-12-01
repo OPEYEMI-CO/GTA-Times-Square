@@ -1,0 +1,71 @@
+# Credits
+
+## Port Authority intersection
+
+Patrick supplied the street photograph of West 42nd Street and Eighth Avenue used for the terminal’s printed signs, bakery awning and façade details. The Grand Theft Auto VI campaign artwork is Rockstar Games’ work. The game textures show the two photographed prints corrected for perspective. Branded Cities publishes their dimensions and a view of the installation. [Production drawing](https://brandedcities.com/wp-assets/specsheets/ny/ny_landmark_spec.pdf) · [Installation photosheet](https://brandedcities.com/wp-assets/photosheets/ny/ny_landmark_ps.pdf)
+
+The corner buildings also draw on the city’s street plan, the property owner’s listing and the city’s landmark presentation. [NYC DOT street plan](https://www.nyc.gov/html/dot/downloads/pdf/42-st-7th-ave-8th-ave-jan2025.pdf) · [661 Eighth Avenue](https://www.meqs.com/661-8th-ave) · [330 West 42nd Street](https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20230214/330-West-42nd-Street.pdf)
+
+The code's MIT licence does not cover these assets. The CC0 and OFL assets keep their own licences, listed below. The title artwork and the Port Authority textures are all rights reserved. The Grand Theft Auto VI campaign artwork belongs to Rockstar Games.
+
+## Other assets
+
+- **Font** (`public/assets/ui/fonts/ChangaOne-Regular.ttf`): Changa One by Eduardo Tunni, under the SIL Open Font License 1.1 ([licence text](public/assets/ui/fonts/ChangaOne-OFL.txt)).
+- **Title artwork** (`public/assets/ui/times-square-title.webp`): made for this game, in the style of the Grand Theft Auto logo. Grand Theft Auto is a trademark of Take-Two Interactive.
+
+The original asset inventory lists the source and licence for each item. The Port Authority photograph and campaign art have separate credits above.
+
+**Asset inventory**
+
+| Used by | Asset | Source | Licence | Files | Size |
+|---|---|---|---|---|---|
+| characters | [makehuman-base-mesh](http://www.makehumancommunity.org/) | MakeHuman (through MPFB 2.0.18) | CC0 1.0 | 83 | 22.1 MB |
+| characters | [makehuman-base-mesh-heroes](http://www.makehumancommunity.org/) | MakeHuman (through MPFB 2.0.18) | CC0 1.0 | 17 | 6.4 MB |
+| core | [belfast_sunset_puresky](https://polyhaven.com/a/belfast_sunset_puresky) | Poly Haven | CC0 1.0 | 1 | 4.4 MB |
+| core | [kloofendal_48d_partly_cloudy_puresky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | Poly Haven | CC0 1.0 | 1 | 5.2 MB |
+| fx | [qwantani_dusk_2_puresky](https://polyhaven.com/a/qwantani_dusk_2_puresky) | Poly Haven | CC0 1.0 | 1 | 4.4 MB |
+| materials | [asphalt_02](https://polyhaven.com/a/asphalt_02) | Poly Haven | CC0 1.0 | 3 | 8.9 MB |
+| materials | [bark_brown_02](https://polyhaven.com/a/bark_brown_02) | Poly Haven | CC0 1.0 | 3 | 1.8 MB |
+| materials | [brick_wall_001](https://polyhaven.com/a/brick_wall_001) | Poly Haven | CC0 1.0 | 3 | 0.9 MB |
+| materials | [brown_brick_02](https://polyhaven.com/a/brown_brick_02) | Poly Haven | CC0 1.0 | 3 | 0.8 MB |
+| materials | [brushed_concrete](https://polyhaven.com/a/brushed_concrete) | Poly Haven | CC0 1.0 | 3 | 10.3 MB |
+| materials | [concrete_floor_02](https://polyhaven.com/a/concrete_floor_02) | Poly Haven | CC0 1.0 | 3 | 4.2 MB |
+| materials | [concrete_wall_008](https://polyhaven.com/a/concrete_wall_008) | Poly Haven | CC0 1.0 | 3 | 5.4 MB |
+| materials | [Metal009](https://ambientcg.com/a/Metal009) | ambientCG | CC0 1.0 | 3 | 1.9 MB |
+| materials | [painted_plaster_wall](https://polyhaven.com/a/painted_plaster_wall) | Poly Haven | CC0 1.0 | 3 | 7.3 MB |
+| materials | [plywood](https://polyhaven.com/a/plywood) | Poly Haven | CC0 1.0 | 3 | 2.3 MB |
+| materials | [red_brick_03](https://polyhaven.com/a/red_brick_03) | Poly Haven | CC0 1.0 | 3 | 1.7 MB |
+| materials | [rusty_metal_04](https://polyhaven.com/a/rusty_metal_04) | Poly Haven | CC0 1.0 | 3 | 2.5 MB |
+| materials | [sandstone_blocks_08](https://polyhaven.com/a/sandstone_blocks_08) | Poly Haven | CC0 1.0 | 3 | 2.0 MB |
+| materials | [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks) | Poly Haven | CC0 1.0 | 3 | 0.6 MB |
+| props | [barrel_03](https://polyhaven.com/a/barrel_03) | Poly Haven | CC0 1.0 | 5 | 0.5 MB |
+| props | [cement_bag](https://polyhaven.com/a/cement_bag) | Poly Haven | CC0 1.0 | 5 | 1.4 MB |
+| props | [metal_trash_can](https://polyhaven.com/a/metal_trash_can) | Poly Haven | CC0 1.0 | 8 | 4.8 MB |
+| props | [old_tyre](https://polyhaven.com/a/old_tyre) | Poly Haven | CC0 1.0 | 5 | 2.1 MB |
+| props | [trashbag](https://polyhaven.com/a/trashbag) | Poly Haven | CC0 1.0 | 5 | 1.6 MB |
+| props | [utility_box_01](https://polyhaven.com/a/utility_box_01) | Poly Haven | CC0 1.0 | 5 | 1.9 MB |
+| props | [wooden_crate_02](https://polyhaven.com/a/wooden_crate_02) | Poly Haven | CC0 1.0 | 5 | 2.1 MB |
+| world | [kloofendal_overcast_puresky](https://polyhaven.com/a/kloofendal_overcast_puresky) | Poly Haven | CC0 1.0 | 1 | 4.1 MB |
+
+Poly Haven: https://polyhaven.com/license · ambientCG: https://docs.ambientcg.com/license/
+
+**Software:** three.js (MIT), Vite (MIT), Socket.IO (MIT), node-qrcode (MIT).
+
+**Motion capture (the lead's idle, walk, jog, run, sprint, starts, stops and turns):** the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu/), official ASF/AMC files from http://mocap.cs.cmu.edu/subjects/, retargeted to the game's skeleton into `src/characters/mocap/clips.json` (205 KB). Not public domain. Terms as stated on the site (read 19 Nov 2026): "This dataset of motions is free for all uses." "This data is free for use in research projects. You may include this data in commercially-sold products, but you may not resell this data directly, even in converted form." FAQ: "The motion capture data may be copied, modified, or redistributed without permission." Acknowledgement the site asks for: *The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.*
+
+| Game clip | CMU trial and frames (120 Hz) |
+|---|---|
+| idle | 139_02 frames 320-912 at 120 Hz |
+| walk_slow | 16_15 frames 69-206 at 120 Hz |
+| walk | 16_21 frames 103-216 at 120 Hz |
+| jog | 16_36 frames 87-179 at 120 Hz |
+| run | 16_45 frames 13-98 at 120 Hz |
+| sprint | 143_01 frames 29-73 at 120 Hz |
+| start_walk | 16_31 frames 0-330 at 120 Hz |
+| stop_walk | 16_33 frames 0-284 at 120 Hz |
+| start_run | 143_03 frames 80-238 at 120 Hz |
+| stop_run | 143_02 frames 0-128 at 120 Hz |
+| turn_l90 | 69_14 frames 440-600 at 120 Hz |
+| turn_r180 | 69_14 frames 905-1160 at 120 Hz |
+| turn_r90 | 69_14 frames 440-600 at 120 Hz, mirrored |
+| turn_l180 | 69_14 frames 905-1160 at 120 Hz, mirrored |

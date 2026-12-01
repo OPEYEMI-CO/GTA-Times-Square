@@ -1,0 +1,82 @@
+/* Vertical mode: the layout for a window taller than wide (src/core/vertical.js puts the class "vertical" on <html>).
+   Every rule here starts with html.vertical, so landscape is exactly as before.
+   For play on a monitor turned on its side, filmed with a phone, so the HUD in play keeps landscape's
+   layout: the map bottom left, the prompt top left, the weapon or speed and the wanted stars top right, the street
+   name bottom right, the frame-rate counter top centre, the subtitles and the objective low in the middle.
+   It also keeps landscape's size in pixels on the same monitor turned: landscape sizes the HUD from the window's
+   short side (vh) and spaces it along the long side (vw), so here every vh length becomes vw and every vw length vh.
+   (tools/vertical.mjs measures the map at 1440x2560 against the same map at 2560x1440.) */
+html.vertical #hud { font-size: max(1vw, 6px); --mx: 4.6vh; }
+html.vertical #hud.ts-hud { --mx: 3.5vh; --my: 4.2vw; }
+html.vertical #hud.ts-hud #h-map { width: 24vw; }
+html.vertical #hud.ts-hud #h-radar { width: 24vw; height: 15vw; border-width: .28vw; }
+html.vertical #hud.ts-hud #h-hpw { padding: .18vw; }
+html.vertical #hud.ts-hud #h-hp { height: .72vw; }
+html.vertical #hud.ts-hud #h-heat { top: calc(var(--my) + 4.4vw); }
+html.vertical #hud.ts-hud #h-prompt { top: 4.2vw; }
+html.vertical #hud.ts-hud #h-location { font-size: 3.8vw; }
+/* the middle: in landscape the subtitles and the objective sit low between the map and the street name; a tall window
+   is too narrow for that, so they sit just above the map instead (the map is 15vw plus its health bar, from --my up),
+   allowed nearly the whole width (landscape's widths come from its long side) */
+html.vertical #hud #h-say { max-width: 90vw; }
+html.vertical #hud.ts-hud #h-say { bottom: calc(var(--my) + 18.5vw); max-width: min(90vw, 76em); }
+html.vertical #hud.ts-hud #h-obj { bottom: calc(var(--my) + 25vw); max-width: 90vw; }
+/* a mission's title card: landscape's place, the word a little smaller so a long title stays inside the width */
+html.vertical #hud #h-banner .t { font-size: 7em; }
+/* the sniper's sight: sized from the width */
+html.vertical #hud #h-scope { background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0, rgba(0,0,0,0) 43.2vw, rgba(0,0,0,.6) 44vw, #000 45.2vw); }
+html.vertical #hud #h-scope svg { width: 90vw; height: 90vw; margin: -45vw 0 0 -45vw; }
+/* the weapon wheel: within the width */
+html.vertical #hud #h-wheel { width: 70vw; height: 70vw; }
+
+/* the end screens (down, booked, the mission's result) */
+html.vertical #hud #h-end .well { left: 6vw; }
+html.vertical #hud #h-end .meta { left: 6vw; max-width: 80vw; }
+html.vertical #hud #h-end .word { font-size: 13vw; }
+html.vertical #hud #h-end .hint { right: auto; left: 50%; top: auto; bottom: calc(20vh + 2em); margin: 0; transform: translateX(-50%); }
+html.vertical #hud.ts-hud #h-end .band { height: 26vw; }
+html.vertical #hud.ts-hud #h-end .well { left: 0; }
+html.vertical #hud.ts-hud #h-end .word { font-size: 15vw; }
+html.vertical #hud.ts-hud #h-end .meta { left: 10%; width: 80%; max-width: none; }
+html.vertical #hud.ts-hud #h-end .meta .ln { font-size: 1.9em; }
+html.vertical #hud.ts-hud #h-end .hint { right: auto; bottom: calc(20vh + 2em); }
+html.vertical #hud.ts-hud #h-end.down .word { width: 70vw; font-size: 0; }
+
+/* the title screen: the logo in the middle, the start button under it, above the bottom fifth */
+html.vertical #hud #h-title { padding: 0 6vw; }
+html.vertical #hud #h-title h1 { font-size: 10em; }
+html.vertical #hud #h-title .keys { grid-template-columns: max-content 1fr; }
+html.vertical #hud.ts-hud #h-title { flex-direction: column; justify-content: center; align-items: center; padding: 0 0 12vh;
+  background: linear-gradient(0deg,#05070be8 0%,transparent 45%),linear-gradient(180deg,#0b101766,transparent 40%); }
+html.vertical #hud.ts-hud #h-title .game-logo { width: 64vw; }
+html.vertical #hud.ts-hud .ts-start { right: auto; left: 50%; bottom: calc(20vh + 3em); transform: translateX(-50%); text-align: center; }
+html.vertical #hud.ts-hud .ts-start button { white-space: nowrap; margin: 0 auto; border-left-width: .42em; padding: 1.2em 1.8em; font-size: 2.6em; }
+html.vertical #hud.ts-hud .ts-start button span { padding-left: .8em; }
+html.vertical #hud.ts-hud .ts-start small { margin-top: 1.3em; font-size: 1.9em; }
+
+/* the pause screen: one column down the screen, sized from the width */
+html.vertical #pause { font-size: max(1.4vw, 6px); }
+html.vertical #pause .menu { left: 6vw; right: 6vw; width: auto; top: calc(8vh + 2em); transform: none; }
+html.vertical #pause .keys { left: 6vw; right: 6vw; width: auto; top: auto; bottom: 21vh; transform: none; grid-template-columns: 1fr; gap: 1.2em; }
+html.vertical #pause.ts-pause .pause-shell { width: auto; margin: calc(8vh + 1em) 4.4vw 0; }
+html.vertical #pause.ts-pause header { height: 9em; padding-bottom: 1.2em; }
+html.vertical #pause.ts-pause .pause-location, html.vertical #pause.ts-pause .map-place { font-size: 3em; }
+html.vertical #pause.ts-pause nav { gap: .4em; margin-bottom: 1.2em; }
+html.vertical #pause.ts-pause nav button { padding: 1.3em 0 .95em; border-top-width: .48em; font-size: 2.1em; }
+html.vertical #pause.ts-pause .overview, html.vertical #pause.ts-pause .keys, html.vertical #pause.ts-pause .menu { position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; height: 50vh; }
+html.vertical #pause.ts-pause .overview { border-width: .3em; }
+html.vertical #pause.ts-pause .map-place { bottom: 1.2em; left: 1.2em; }
+html.vertical #pause.ts-pause .map-legend, html.vertical #pause.ts-pause .map-zoom { right: 1.2em; gap: .7em; }
+html.vertical #pause.ts-pause .map-legend { top: 1.2em; padding: .65em 1.2em; font-size: 1.8em; }
+html.vertical #pause.ts-pause .map-legend i { width: 1em; height: 1.1em; }
+html.vertical #pause.ts-pause .map-zoom { bottom: 1.2em; }
+html.vertical #pause.ts-pause .map-zoom button { width: 2em; height: 2em; font-size: 3em; }
+html.vertical #pause.ts-pause .menu, html.vertical #pause.ts-pause .keys { padding: 2.4em; }
+html.vertical #pause.ts-pause .menu ul { max-width: none; }
+html.vertical #pause.ts-pause .menu li { font-size: 2.4em; padding: .7em .9em; }
+/* the controls list in two balanced columns, every group whole, so all of it fits without scrolling */
+html.vertical #pause.ts-pause[data-panel="controls"] .keys { display: block; columns: 2; column-gap: 2.4em; column-fill: balance; height: auto; }
+html.vertical #pause.ts-pause .keys .grp { break-inside: avoid; margin-bottom: 1.6em; }
+html.vertical #pause.ts-pause .keys .row { grid-template-columns: 9em 1fr; gap: .7em; font-size: 1.45em; margin-bottom: .4em; }
+html.vertical #pause.ts-pause footer { flex-wrap: wrap; gap: 1em; margin-top: 1.2em; }
+html.vertical #pause.ts-pause footer > * { gap: .5em; padding: .65em .9em; font-size: 1.8em; }

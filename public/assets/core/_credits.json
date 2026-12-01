@@ -1,0 +1,20 @@
+[
+ {
+  "source": "Poly Haven",
+  "id": "belfast_sunset_puresky",
+  "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/core/belfast_sunset_puresky/belfast_sunset_puresky_2k.hdr"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "kloofendal_48d_partly_cloudy_puresky",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/core/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_2k.hdr"
+  ]
+ }
+]

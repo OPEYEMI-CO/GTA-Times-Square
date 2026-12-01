@@ -1,0 +1,115 @@
+/* Story HUD. All selectors are limited to the two Times Square level variants. */
+#hud.ts-hud, #pause.ts-pause { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+#hud.ts-hud { --mx: 3.5vw; --my: 4.2vh; --amber: #b5d99d; }
+#hud.ts-hud .lbl, #hud.ts-hud #h-stat .big { font-family: "Arial Narrow", "Avenir Next Condensed", sans-serif; }
+#hud.ts-hud #h-map { width: 24vh; }
+#hud.ts-hud #h-radar { width: 24vh; height: 15vh; border: .28vh solid #131719; box-sizing: border-box; }
+#hud.ts-hud #h-hpw { margin: 0; background: #101315; padding: .18vh; }
+#hud.ts-hud #h-hp { height: .72vh; background: #29452a; clip-path: none; }
+#hud.ts-hud #h-hp i { background: #80c674; }
+#hud.ts-hud #h-hp.low i { background: #e55c52; }
+#hud.ts-hud #h-hp::after { display: none; }
+#hud.ts-hud #h-stat { bottom: auto; top: var(--my); }
+#hud.ts-hud #h-stat .row { align-items: center; margin: 0; gap: .6em; }
+#hud.ts-hud #h-stat .wpn { display: none; }
+#hud.ts-hud #h-stat .ico { width: 5.1em; height: 2.6em; }
+#hud.ts-hud #h-stat .big { -webkit-text-stroke: .055em #131313; paint-order: stroke fill; }
+#hud.ts-hud #h-stat .big small { color: #d6d6d6; }
+#hud.ts-hud #h-heat { top: calc(var(--my) + 4.4vh); }
+#hud.ts-hud #h-heat .stars { gap: .22em; }
+#hud.ts-hud #h-heat svg { width: 2.5em; height: 2.5em; stroke: #171717; stroke-width: 1.6; fill: #393939; }
+#hud.ts-hud #h-heat svg.on { fill: #f8f8f8; }
+#hud.ts-hud #h-heat .sub { display: none; }
+#hud.ts-hud #h-heat.evading svg.on { animation: ts-search .65s steps(2,end) infinite; }
+@keyframes ts-search { 50% { fill: #848484; } }
+#hud.ts-hud #h-location { position: absolute; right: var(--mx); bottom: var(--my); text-align: right; opacity: 0; transition: opacity .55s;
+  font: italic 3.8vh/1.09 "SignPainter", "Brush Script MT", Georgia, serif; color: white; text-shadow: 0 .09em .13em #111; }
+#hud.ts-hud #h-location.on { opacity: 1; }
+#h-location small { display: block; color: #d8e9c9; font-size: .81em; }
+#hud.ts-hud #h-obj { left: 50%; top: auto; bottom: 9vh; width: max-content; max-width: 60vw; transform: translateX(-50%); text-align: center; background: transparent; box-shadow: none; clip-path: none; text-shadow: 0 2px 2px #000; }
+#hud.ts-hud #h-obj .lbl { display: none; }
+#hud.ts-hud #h-prompt { top: 4.2vh; left: var(--mx); bottom: auto; transform: none; padding: .5em .8em; font-size: 2em; background: #101010d9; clip-path: none; }
+#hud.ts-hud #h-prompt b { background: white; }
+#hud.ts-hud #h-title { display: flex; justify-content: flex-end; align-items: flex-start; padding: 0 0 8vh 5.2vw;
+  box-sizing: border-box; background: linear-gradient(0deg,#05070be8 0%,transparent 45%),linear-gradient(90deg,#0b101746,transparent 70%); }
+#hud.ts-hud #h-title h1 { line-height: 0; }
+#hud.ts-hud #h-title .game-logo { width: min(44vh,45vw); }
+#hud.ts-hud .ts-start { position: absolute; right: 5.6vw; bottom: 8.8vh; text-align: right; }
+#hud.ts-hud .ts-start button { display: block; margin-left: auto; background: #f5f5ef; border: 0; border-left: .42vh solid #a9c68e;
+  padding: 1.2vh 1.8vh; color: #131618; font: 700 2.2vh/1.1 "Helvetica Neue",Arial,sans-serif; cursor:pointer; }
+#hud.ts-hud .ts-start button:hover, #hud.ts-hud .ts-start button:focus-visible { background: #c3dbaa; }
+#hud.ts-hud .ts-start button span { padding-left: 2vh; }
+#hud.ts-hud .ts-start small { display:block;margin-top:1.3vh;color:#e3e3de;font-weight:500;font-size:1.7vh;text-shadow:0 1px 3px #000; }
+#hud.ts-hud .ts-start kbd {border:1px solid #eee;padding:0 .25em;font:inherit;}
+#hud.ts-hud #h-wheel .seg .pl { fill: #24292baf; stroke: #dadfdb94; stroke-width: 1.2; }
+#hud.ts-hud #h-wheel .seg.on .pl { fill: #647b609e; stroke: #e4eee0; }
+#hud.ts-hud #h-wheel .seg .rim { stroke: #96d484; stroke-width: 6; }
+#hud.ts-hud #h-wheel .seg image { opacity: .96; }
+#hud.ts-hud #h-wheel .key, #hud.ts-hud #h-wheel .c-hint, #hud.ts-hud #h-wheel .c-lbl, #hud.ts-hud #h-wheel .pip { display: none; }
+#hud.ts-hud #h-wheel .hub { fill: transparent; stroke: none; }
+#hud.ts-hud #h-wheel .c-name, #hud.ts-hud #h-wheel .c-ammo { paint-order: stroke fill; stroke: #1119; stroke-width: 2px; letter-spacing: 0; }
+#hud.ts-hud #h-wheel .c-name { font-size: 26px; }
+#hud.ts-hud #h-wheel .c-ammo { font-size: 19px; }
+#hud.ts-hud #h-end .band { top: 49%; height: 19vh; background: linear-gradient(0deg, transparent, #0707079c 19%, #0707079c 81%, transparent); }
+#hud.ts-hud #h-end .rule { display: none; }
+#hud.ts-hud #h-end .well { left: 0; width: 100%; top: 49%; bottom: auto; padding: 0; margin: 0; transform: translateY(-50%); text-align: center; overflow: visible; }
+#hud.ts-hud #h-end .word { display: inline-block; padding: 0; border: 0; background: none; font: 900 10.8vh/1 "Changa One", Impact, sans-serif; letter-spacing: -.045em;
+  color: #cb4545; text-shadow: 0 .035em .06em #111; transform: scale(1.08); transform-origin: center; transition: opacity .22s, transform .34s ease-out; }
+#hud.ts-hud #h-end.booked .word { color: #82a9c8; }
+#hud.ts-hud #h-end.w .word { transform: scale(1); }
+#hud.ts-hud #h-end .meta { left: 15%; width: 70%; top: 59%; bottom: auto; margin: 0; text-align: center; }
+#hud.ts-hud #h-end .meta .lbl { display: none; }
+#hud.ts-hud #h-end .meta .ln { font-weight: 500; font-size: 1.8vh; color: #ddd; }
+#hud.ts-hud #h-end .hint { top: auto; bottom: 5vh; right: 4vw; }
+/* Story Mode's death title and its tapered band arrive together, at their final size. */
+#hud.ts-hud #h-end.down { transition: none; }
+#hud.ts-hud #h-end.down .band {
+  top: 36.8%; height: 24.5%; transform: none; opacity: 0; transition: none;
+  clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 84%);
+  background: linear-gradient(90deg, transparent, #0008 23%, #0008 77%, transparent);
+}
+#hud.ts-hud #h-end.down.w .band { opacity: 1; }
+#hud.ts-hud #h-end.down .well { top: 48.15%; line-height: 0; }
+#hud.ts-hud #h-end.down .word {
+  display: block; width: min(42.6vh, 88vw); aspect-ratio: 460 / 108; margin: 0 auto;
+  background: url('./wasted.svg') center / contain no-repeat;
+  color: transparent; font-size: 0; text-shadow: none; transform: none; transition: none;
+}
+@font-face { font-family: "Changa One"; src: url("/assets/ui/fonts/ChangaOne-Regular.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+#pause.ts-pause { background: linear-gradient(180deg, #10151c55, #10151ca3); color: #fff; }
+#pause.ts-pause .pause-shell { width: min(78vw, 125vh); margin: 5.5vh auto 0; }
+#pause.ts-pause header { display: flex; align-items: flex-end; justify-content: space-between; height: 11.8vh; padding-bottom: 1.4vh; }
+#pause.ts-pause .game-logo { display: block; width: auto; height: 100%; margin: 0; }
+#pause.ts-pause .pause-location, #pause.ts-pause .map-place { font: italic 3.5vh/1 "SignPainter","Brush Script MT",Georgia,serif; text-shadow: 0 2px 2px #000; }
+#pause.ts-pause nav { display: grid; grid-template-columns: repeat(3,1fr); gap: .4vh; margin-bottom: 1.2vh; }
+#pause.ts-pause button { border: 0; border-radius: 0; color: inherit; cursor: pointer; font-family: inherit; }
+#pause.ts-pause nav button { padding: 1.3vh 0 .95vh; color: white; background: #101214c9; border-top: .48vh solid transparent; font-size: 2vh; font-weight: 700; text-transform: uppercase; }
+#pause.ts-pause nav button[aria-pressed="true"] { background: #f0f0ed; border-color: #83b878; color: #191d1d; }
+#pause.ts-pause .overview, #pause.ts-pause .keys, #pause.ts-pause .menu { position: relative; inset: auto; transform: none; width: 100%; height: 58vh; display: none; margin: 0; box-sizing: border-box; overflow: auto; }
+#pause.ts-pause[data-panel="map"] .overview, #pause.ts-pause[data-panel="settings"] .menu { display: block; }
+#pause.ts-pause[data-panel="controls"] .keys { display: grid; }
+#pause.ts-pause .overview { overflow: hidden; border: .3vh solid #d8ddde; }
+#pause.ts-pause .overview canvas { width: 100%; height: 100%; display: block; }
+#pause.ts-pause .map-place { position: absolute; bottom: 1.7vh; left: 1.6vh; }
+#pause.ts-pause .map-legend, #pause.ts-pause .map-zoom { position: absolute; right: 1.4vh; display: flex; align-items: center; gap: .7vh; }
+#pause.ts-pause .map-legend { top: 1.4vh; background: #131517df; padding: .65vh 1.2vh; font-size: 1.8vh; }
+#pause.ts-pause .map-legend i { width: 1.5vh; height: 1.6vh; background: #a4d883; clip-path: polygon(50% 0,100% 100%,50% 78%,0 100%); }
+#pause.ts-pause .map-zoom { bottom: 1.5vh; }
+#pause.ts-pause .map-zoom button { background: #121615dd; width: 4.8vh; height: 4.8vh; font-size: 3vh; }
+#pause.ts-pause .map-zoom button:disabled { opacity: .45; cursor: default; }
+#pause.ts-pause .menu, #pause.ts-pause .keys { padding: 2.4vh; background: #101214d9; box-shadow: none; clip-path: none; }
+#pause.ts-pause .menu ul { max-width: 72vh; }
+#pause.ts-pause .menu li { clip-path: none; color: #eee; margin: 0; border-bottom: 1px solid #ffffff35; font-size: 2.35vh; padding: .8vh 1.4vh; }
+#pause.ts-pause .menu li.sel { background: #eee; color: #141616; box-shadow: none; }
+#pause.ts-pause .menu li.sel small, #pause.ts-pause .menu li.sel .sub { color: #353a37; }
+#pause.ts-pause .menu .help { margin-top: 1.7vh; letter-spacing: .02em; }
+#pause.ts-pause .keys { gap: 1.8vh 4vh; align-content: start; }
+#pause.ts-pause .keys .lbl { color: #adcaa9; letter-spacing: .06em; }
+#pause.ts-pause footer { display: flex; justify-content: flex-end; gap: 1.8vh; margin-top: 1.2vh; }
+#pause.ts-pause footer > * { display: flex; align-items: center; gap: .6vh; padding: .65vh .9vh; font-size: 1.7vh; color: #eee; background: #0c0d0dd9; }
+#pause.ts-pause kbd { background: #eee; color: #161818; font: bold .85em/1.4 Arial,sans-serif; padding: 0 .38em; }
+
+/* In-play dialogue sits inside the central safe area, clear of the radar. */
+#hud.ts-hud #h-say { bottom: 5.8vh; max-width: min(81vw, 76em); }
+#hud.ts-hud #h-say .who:not(:empty) { display: inline !important; padding: .08em .35em; font-size: 1.7em; margin-right: .3em; }
+#hud.ts-hud #h-say .ln { display: inline; font-size: 2.25em; }

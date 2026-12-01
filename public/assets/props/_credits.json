@@ -1,0 +1,96 @@
+[
+ {
+  "source": "Poly Haven",
+  "id": "trashbag",
+  "url": "https://polyhaven.com/a/trashbag",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/trashbag/trashbag_1k.gltf",
+   "assets/props/trashbag/textures/trashbag_nor_gl_1k.jpg",
+   "assets/props/trashbag/textures/trashbag_diff_1k.jpg",
+   "assets/props/trashbag/textures/trashbag_arm_1k.jpg",
+   "assets/props/trashbag/trashbag.bin"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "utility_box_01",
+  "url": "https://polyhaven.com/a/utility_box_01",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/utility_box_01/utility_box_01_1k.gltf",
+   "assets/props/utility_box_01/textures/utility_box_01_diff_1k.jpg",
+   "assets/props/utility_box_01/textures/utility_box_01_nor_gl_1k.jpg",
+   "assets/props/utility_box_01/textures/utility_box_01_arm_1k.jpg",
+   "assets/props/utility_box_01/utility_box_01.bin"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "wooden_crate_02",
+  "url": "https://polyhaven.com/a/wooden_crate_02",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/wooden_crate_02/wooden_crate_02_1k.gltf",
+   "assets/props/wooden_crate_02/textures/wooden_crate_02_diff_1k.jpg",
+   "assets/props/wooden_crate_02/textures/wooden_crate_02_arm_1k.jpg",
+   "assets/props/wooden_crate_02/wooden_crate_02.bin",
+   "assets/props/wooden_crate_02/textures/wooden_crate_02_nor_gl_1k.jpg"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "old_tyre",
+  "url": "https://polyhaven.com/a/old_tyre",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/old_tyre/old_tyre_1k.gltf",
+   "assets/props/old_tyre/textures/old_tyre_diff_1k.jpg",
+   "assets/props/old_tyre/textures/old_tyre_arm_1k.jpg",
+   "assets/props/old_tyre/old_tyre.bin",
+   "assets/props/old_tyre/textures/old_tyre_nor_gl_1k.jpg"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "barrel_03",
+  "url": "https://polyhaven.com/a/barrel_03",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/barrel_03/barrel_03_1k.gltf",
+   "assets/props/barrel_03/textures/barrel_03_diff_1k.jpg",
+   "assets/props/barrel_03/barrel_03.bin",
+   "assets/props/barrel_03/textures/barrel_03_nor_gl_1k.jpg",
+   "assets/props/barrel_03/textures/barrel_03_arm_1k.jpg"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "cement_bag",
+  "url": "https://polyhaven.com/a/cement_bag",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/cement_bag/cement_bag_1k.gltf",
+   "assets/props/cement_bag/textures/cement_bag_nor_gl_1k.jpg",
+   "assets/props/cement_bag/textures/cement_bag_diff_1k.jpg",
+   "assets/props/cement_bag/textures/cement_bag_arm_1k.jpg",
+   "assets/props/cement_bag/cement_bag.bin"
+  ]
+ },
+ {
+  "source": "Poly Haven",
+  "id": "metal_trash_can",
+  "url": "https://polyhaven.com/a/metal_trash_can",
+  "licence": "CC0 1.0",
+  "files": [
+   "assets/props/metal_trash_can/metal_trash_can_1k.gltf",
+   "assets/props/metal_trash_can/textures/metal_trash_can_diff_1k.jpg",
+   "assets/props/metal_trash_can/textures/metal_trash_can_rust_diff_1k.jpg",
+   "assets/props/metal_trash_can/textures/metal_trash_can_arm_1k.jpg",
+   "assets/props/metal_trash_can/textures/metal_trash_can_rust_nor_gl_1k.jpg",
+   "assets/props/metal_trash_can/textures/metal_trash_can_nor_gl_1k.jpg",
+   "assets/props/metal_trash_can/metal_trash_can.bin",
+   "assets/props/metal_trash_can/textures/metal_trash_can_rust_arm_1k.jpg"
+  ]
+ }
+]

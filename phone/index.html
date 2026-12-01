@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Controller</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./phone.css">
+</head>
+<body>
+<div id="probe" aria-hidden="true"></div>
+<div id="ui" data-mode="gate" data-steer="tilt">
+
+  <!-- the strip along the top: settings, the connection, health and wanted stars, pause -->
+  <header id="bar">
+    <button class="chip" data-c="act" data-act="sheet" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+    </button>
+    <div id="net"><i></i><span>Connecting</span></div>
+    <div id="vitals"><div id="hp"><i></i></div><div id="stars"></div></div>
+    <div id="speed"><b>0</b><small>km/h</small></div>
+    <button class="chip" data-c="tap" data-pad="Start" aria-label="Pause">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+    </button>
+  </header>
+
+  <!-- on foot: move with the left thumb, look with the right, the buttons round the right thumb -->
+  <section class="lay" data-lay="foot">
+    <div class="zone" data-c="move"></div>
+    <div class="zone" data-c="look"></div>
+    <div class="hint move">Move</div><div class="hint look">Swipe to look</div>
+    <div id="stick"><div class="ring"><i class="run"></i></div><div class="knob"></div></div>
+    <button class="btn fire" data-c="hold" data-k="fire" data-look aria-label="Fire">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>
+    </button>
+    <button class="btn aim" data-c="toggle" data-k="aim" aria-label="Aim">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.4" class="solid"/></svg><em>Aim</em>
+    </button>
+    <button class="btn jump" data-c="tap" data-pad="X" aria-label="Jump">
+      <svg viewBox="0 0 24 24"><path d="M6 13l6-6 6 6M6 19l6-6 6 6"/></svg><em>Jump</em>
+    </button>
+    <button class="btn reload" data-c="tap" data-pad="B" aria-label="Reload">
+      <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.3-5.2M19 4v4h-4"/></svg><em>Reload</em>
+    </button>
+    <button class="btn car" data-c="tap" data-pad="Y" aria-label="Get in the car">
+      <svg viewBox="0 0 24 24"><path d="M3 15v-3l2.2-5h9.6L17 12h2.5a1.5 1.5 0 0 1 1.5 1.5V15M3 15h18M7 15v2M17 15v2"/></svg><em>Get in</em>
+    </button>
+    <button class="pill weapon" data-c="weapon" aria-label="Weapon: tap for the next, hold for the wheel">
+      <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+      <span><b id="w-name">Fists</b><small id="w-ammo"></small></span>
+    </button>
+    <div id="pick" aria-hidden="true"><i></i><em>Slide to choose · let go to equip</em></div>
+  </section>
+
+  <!-- driving: the phone is the wheel; the right thumb has the accelerator, the left the brake and the handbrake -->
+  <section class="lay" data-lay="car">
+    <div class="zone wide" data-c="look"></div>
+    <div class="zone steer" data-c="steer"><div class="track"><i></i></div><em>Slide to steer</em></div>
+    <div id="wheel" aria-hidden="true">
+      <svg viewBox="-60 -60 120 120">
+        <g class="horizon"><path d="M-58 0H-40M40 0H58"/></g>
+        <circle r="46" class="rim"/>
+        <path class="arc" d=""/>
+        <path class="spokes" d="M-46 0H-14M14 0H46M0 14V46"/><circle r="14" class="hub"/>
+        <path class="mark" d="M0 -46V-38"/>
+      </svg>
+      <div class="tip">Tilt to steer</div>
+    </div>
+    <button class="pedal gas" data-c="hold" data-k="gas" aria-label="Accelerate">
+      <svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg><em>Gas</em>
+    </button>
+    <button class="pedal brake" data-c="hold" data-k="brake" aria-label="Brake, then reverse">
+      <svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg><em>Brake</em><small>then reverse</small>
+    </button>
+    <button class="btn hand" data-c="hold" data-k="hand" aria-label="Handbrake">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 6a10 10 0 0 0 0 12M20 6a10 10 0 0 1 0 12M12 8.5v4.5"/><circle cx="12" cy="15.6" r=".6" class="solid"/></svg><em>Handbrake</em>
+    </button>
+    <button class="btn out" data-c="tap" data-pad="Y" aria-label="Get out">
+      <svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"/></svg><em>Get out</em>
+    </button>
+  </section>
+
+  <!-- the pause screen on the big screen: arrows, select and back -->
+  <section class="lay" data-lay="menu">
+    <div class="dpad">
+      <button class="btn" data-c="tap" data-pad="Up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button class="btn" data-c="tap" data-pad="Left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="btn" data-c="tap" data-pad="Right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="btn" data-c="tap" data-pad="Down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="tabs">
+      <button class="pill" data-c="tap" data-pad="LB"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span><b>Tab</b></span></button>
+      <button class="pill" data-c="tap" data-pad="RB"><span><b>Tab</b></span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="zoom">
+      <button class="pill" data-c="tap" data-pad="LT"><span><b>Map −</b></span></button>
+      <button class="pill" data-c="tap" data-pad="RT"><span><b>Map +</b></span></button>
+    </div>
+    <button class="btn ok" data-c="tap" data-pad="A" aria-label="Select"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Select</em></button>
+    <button class="btn back" data-c="tap" data-pad="B" aria-label="Back to the game"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M4 12h11a5 5 0 0 1 0 10"/></svg><em>Resume</em></button>
+  </section>
+
+  <!-- the title screen on the big screen -->
+  <section class="lay" data-lay="title">
+    <button class="big" data-c="tap" data-pad="A"><b>Tap to start</b><small id="title-sub">You are the controller</small></button>
+  </section>
+
+  <!-- WASTED / BUSTED -->
+  <section class="lay" data-lay="down">
+    <button class="big quiet" data-c="tap" data-pad="A"><b id="down-word">Wasted</b><small>Back on the street in a moment</small></button>
+  </section>
+
+  <!-- before the first tap: one button, which is also what lets the browser hand over the motion sensors -->
+  <section id="gate">
+    <div class="lbl" id="gate-lbl">Phone controller</div>
+    <h1 id="gate-h">Hold your phone sideways</h1>
+    <p id="gate-p">Left thumb moves. Right thumb looks and shoots. In a car, tilt the phone to steer.</p>
+    <button id="go" data-c="act" data-act="go">Start</button>
+    <div id="gate-note"></div>
+  </section>
+
+  <!-- settings -->
+  <aside id="sheet" aria-hidden="true">
+    <div class="sheet-in">
+      <div class="lbl">Controller</div>
+      <label class="row"><span>Look speed</span><input type="range" id="s-look" min="0.4" max="2.2" step="0.05"><output id="o-look"></output></label>
+      <div class="row"><span>Steering</span><div class="seg" id="s-steer"><button data-v="0">Calm</button><button data-v="1">Normal</button><button data-v="2">Quick</button></div></div>
+      <div class="row"><span>Steer by</span><div class="seg" id="s-mode"><button data-v="tilt">Tilting</button><button data-v="touch">Sliding</button></div></div>
+      <div class="row"><span>Steering reversed?</span><button class="sw" id="s-flip" data-c="act" data-act="flip">Flip it</button></div>
+      <div class="row"><span>Buzz on press</span><button class="sw" id="s-buzz" data-c="act" data-act="buzz">On</button></div>
+      <div class="row turn"><span>Screen upside down?</span><button class="sw" data-c="act" data-act="turn">Turn it round</button></div>
+      <div class="lbl">On the big screen</div>
+      <div class="row quick">
+        <button class="sw" data-c="act" data-act="key" data-code="KeyT">Next time of day</button>
+        <button class="sw" data-c="act" data-act="key" data-code="KeyY">Rain</button>
+        <button class="sw" data-c="act" data-act="key" data-code="KeyV">First person</button>
+      </div>
+      <div class="foot"><span id="diag"></span><button class="sw solid" data-c="act" data-act="sheet">Done</button></div>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+</div>
+<script src="/__phone/io/socket.io.js"></script>
+<script type="module" src="./phone.js"></script>
+</body>
+</html>

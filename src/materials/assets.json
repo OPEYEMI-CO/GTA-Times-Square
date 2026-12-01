@@ -1,0 +1,16 @@
+[
+  { "source": "polyhaven", "id": "asphalt_02", "kind": "texture", "res": "2k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "brushed_concrete", "kind": "texture", "res": "2k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "red_brick_03", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "brick_wall_001", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "brown_brick_02", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "sandstone_blocks_08", "kind": "texture", "res": "2k", "maps": ["Diffuse", "nor_gl", "arm"], "mapRes": { "arm": "1k" }, "format": "jpg" },
+  { "source": "polyhaven", "id": "concrete_wall_008", "kind": "texture", "res": "2k", "maps": ["Diffuse", "nor_gl", "arm"], "mapRes": { "arm": "1k" }, "format": "jpg" },
+  { "source": "polyhaven", "id": "concrete_floor_02", "kind": "texture", "res": "2k", "maps": ["Diffuse", "nor_gl", "arm"], "mapRes": { "arm": "1k" }, "format": "jpg" },
+  { "source": "polyhaven", "id": "painted_plaster_wall", "kind": "texture", "res": "2k", "maps": ["Diffuse", "nor_gl", "arm"], "mapRes": { "arm": "1k" }, "format": "jpg" },
+  { "source": "polyhaven", "id": "rusty_metal_04", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "weathered_brown_planks", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "plywood", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "polyhaven", "id": "bark_brown_02", "kind": "texture", "res": "1k", "maps": ["Diffuse", "nor_gl", "arm"], "format": "jpg" },
+  { "source": "ambientcg", "id": "Metal009", "res": "1K", "format": "JPG" }
+]

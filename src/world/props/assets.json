@@ -1,0 +1,44 @@
+[
+ {
+  "source": "polyhaven",
+  "id": "trashbag",
+  "kind": "model",
+  "res": "1k"
+ },
+ {
+  "source": "polyhaven",
+  "id": "utility_box_01",
+  "kind": "model",
+  "res": "1k"
+ },
+ {
+  "source": "polyhaven",
+  "id": "wooden_crate_02",
+  "kind": "model",
+  "res": "1k"
+ },
+ {
+  "source": "polyhaven",
+  "id": "old_tyre",
+  "kind": "model",
+  "res": "1k"
+ },
+ {
+  "source": "polyhaven",
+  "id": "barrel_03",
+  "kind": "model",
+  "res": "1k"
+ },
+ {
+  "source": "polyhaven",
+  "id": "cement_bag",
+  "kind": "model",
+  "res": "1k"
+ },
+ {
+  "source": "polyhaven",
+  "id": "metal_trash_can",
+  "kind": "model",
+  "res": "1k"
+ }
+]
